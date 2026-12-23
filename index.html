@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================
        THEME TOKENS (SHARED WITH STUDIO HUB)
@@ -16,484 +16,590 @@
     html[data-theme="night"] {
       color-scheme: dark;
       --bg-base: #09090b;
-      --bg-gradient: radial-gradient(circle at 50% 0%, #18181b 0%, #09090b 70%);
+      --bg-grad: radial-gradient(circle at 50% 0%, #18181b 0%, #09090b 68%);
       --card-bg: linear-gradient(145deg, #18181b 0%, #101013 100%);
       --card-border: #2c2c32;
-      --card-shadow: 0 18px 36px rgba(0, 0, 0, 0.72), 0 2px 4px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      --recess-bg: #0c0c0e;
-      --recess-shadow: inset 0 3px 9px rgba(0, 0, 0, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
-      --btn-3d-bg: linear-gradient(180deg, #27272a 0%, #18181b 100%);
-      --btn-3d-border: #3a3a40;
-      --btn-3d-shadow: 0 4px 0 #0a0a0c, 0 6px 10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      --btn-3d-active-shadow: 0 1px 0 #0a0a0c, 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(0, 0, 0, 0.4);
-      --text-primary: #f4f4f5;
-      --text-secondary: #a1a1aa;
+      --card-shadow: 0 18px 36px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --well-bg: #0c0c0f;
+      --well-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+      --btn-bg: linear-gradient(180deg, #27272a 0%, #18181b 100%);
+      --btn-border: #3a3a40;
+      --btn-shadow: 0 4px 0 #09090b, 0 6px 12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --btn-active-shadow: 0 1px 0 #09090b, 0 2px 4px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(0, 0, 0, 0.4);
+      --text-main: #f4f4f5;
       --text-muted: #71717a;
       --accent: #10b981;
-      --accent-soft: rgba(16, 185, 129, 0.16);
-      --board-bg: #08080a;
       --grid-line: rgba(255, 255, 255, 0.05);
       --overlay-bg: rgba(9, 9, 11, 0.84);
+      --divider: rgba(113, 113, 122, 0.25);
     }
 
     html[data-theme="day"] {
       color-scheme: light;
       --bg-base: #e2e8f0;
-      --bg-gradient: radial-gradient(circle at 50% 0%, #f8fafc 0%, #dbe2ea 75%);
+      --bg-grad: radial-gradient(circle at 50% 0%, #f8fafc 0%, #dbe2ea 72%);
       --card-bg: linear-gradient(145deg, #ffffff 0%, #eef2f6 100%);
       --card-border: #cbd5e1;
       --card-shadow: 0 14px 28px rgba(15, 23, 42, 0.14), 0 3px 6px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      --recess-bg: #dbe4ee;
-      --recess-shadow: inset 0 3px 7px rgba(15, 23, 42, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
-      --btn-3d-bg: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-      --btn-3d-border: #cbd5e1;
-      --btn-3d-shadow: 0 4px 0 #94a3b8, 0 6px 10px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      --btn-3d-active-shadow: 0 1px 0 #94a3b8, 0 2px 3px rgba(15, 23, 42, 0.1), inset 0 1px 2px rgba(15, 23, 42, 0.15);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
+      --well-bg: #dbe4ee;
+      --well-shadow: inset 0 3px 7px rgba(15, 23, 42, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+      --btn-bg: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+      --btn-border: #cbd5e1;
+      --btn-shadow: 0 4px 0 #94a3b8, 0 6px 10px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --btn-active-shadow: 0 1px 0 #94a3b8, 0 2px 3px rgba(15, 23, 42, 0.1), inset 0 1px 2px rgba(15, 23, 42, 0.15);
+      --text-main: #0f172a;
       --text-muted: #64748b;
       --accent: #059669;
-      --accent-soft: rgba(5, 150, 105, 0.14);
-      --board-bg: #cfd8e3;
       --grid-line: rgba(15, 23, 42, 0.08);
       --overlay-bg: rgba(241, 245, 249, 0.86);
+      --divider: rgba(100, 116, 139, 0.25);
     }
 
+    /* ==========================================
+       BASE & FALLBACK LAYOUT (WORKS WITHOUT CDN)
+       ========================================== */
     *, *::before, *::after {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-base);
-      background-image: var(--bg-gradient);
-      color: var(--text-primary);
       margin: 0;
       padding: 0;
-      overflow: hidden;
-      height: 100dvh;
       width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
       touch-action: manipulation;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image: var(--bg-grad);
+      color: var(--text-main);
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .font-mono-num {
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px;
+      gap: 10px;
+    }
+
+    .mono {
       font-family: 'JetBrains Mono', monospace;
       font-variant-numeric: tabular-nums;
     }
 
-    .text-theme-primary { color: var(--text-primary); }
-    .text-theme-secondary { color: var(--text-secondary); }
-    .text-theme-muted { color: var(--text-muted); }
-    .text-accent { color: var(--accent); }
+    /* Header */
+    .app-header {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+      flex-shrink: 0;
+    }
 
-    /* 3D Hardware Card Surface */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-led {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background-color: #71717a;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .status-led.is-playing {
+      background-color: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+    .status-led.is-paused {
+      background-color: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+    }
+    .status-led.is-over {
+      background-color: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Hardware Surfaces */
     .card-3d {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       box-shadow: var(--card-shadow);
-      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    /* Recessed display well */
-    .recess-3d {
-      background: var(--recess-bg);
-      box-shadow: var(--recess-shadow);
-      transition: background 0.25s ease, box-shadow 0.25s ease;
+    .well-3d {
+      background: var(--well-bg);
+      box-shadow: var(--well-shadow);
+      border: 1px solid var(--card-border);
     }
 
-    /* Tactile raised 3D button */
+    /* Tactile 3D Buttons */
     .btn-3d {
-      background: var(--btn-3d-bg);
-      border: 1px solid var(--btn-3d-border);
-      box-shadow: var(--btn-3d-shadow);
-      color: var(--text-primary);
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      box-shadow: var(--btn-shadow);
+      color: var(--text-main);
       transform: translateY(0);
-      transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.15s ease;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+      cursor: pointer;
     }
     .btn-3d:active, .btn-3d.is-pressed {
       transform: translateY(3px);
-      box-shadow: var(--btn-3d-active-shadow);
+      box-shadow: var(--btn-active-shadow);
     }
 
-    /* 3D Emerald Primary Button */
-    .btn-3d-emerald {
-      background: linear-gradient(180deg, #34d399 0%, #10b981 55%, #059669 100%);
+    .btn-emerald {
+      background: linear-gradient(180deg, #34d399 0%, #10b981 60%, #059669 100%);
       border: 1px solid #6ee7b7;
-      box-shadow: 0 4px 0 #047857, 0 8px 18px rgba(16, 185, 129, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      box-shadow: 0 4px 0 #047857, 0 8px 16px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
       color: #022c22;
       transform: translateY(0);
-      transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.15s ease;
+      transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.12s ease;
+      cursor: pointer;
     }
-    .btn-3d-emerald:hover { filter: brightness(1.04); }
-    .btn-3d-emerald:active, .btn-3d-emerald.is-pressed {
+    .btn-emerald:active, .btn-emerald.is-pressed {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 #047857, 0 3px 8px rgba(16, 185, 129, 0.25);
+      box-shadow: 0 1px 0 #047857, 0 3px 8px rgba(16, 185, 129, 0.22);
     }
 
-    /* 3D Amber Slam Button */
-    .btn-3d-amber {
-      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+    .btn-amber {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 60%, #d97706 100%);
       border: 1px solid #fde68a;
-      box-shadow: 0 4px 0 #b45309, 0 6px 14px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-      color: #451a03;
+      box-shadow: 0 4px 0 #b45309, 0 6px 14px rgba(245, 158, 11, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      color: #271500;
       transform: translateY(0);
       transition: transform 0.06s ease, box-shadow 0.06s ease;
+      cursor: pointer;
     }
-    .btn-3d-amber:active, .btn-3d-amber.is-pressed {
+    .btn-amber:active, .btn-amber.is-pressed {
       transform: translateY(3px);
       box-shadow: 0 1px 0 #b45309, 0 2px 6px rgba(245, 158, 11, 0.2);
     }
 
-    /* Overlay glass */
-    .game-overlay {
-      background: var(--overlay-bg);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+    /* Unified Wider Main Card (580px) with 3-column Grid */
+    .arena-row {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      max-width: 580px;
+      flex: 1;
+      min-height: 0;
     }
 
-    /* Subtle pulse for active LED */
-    @keyframes ledPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
+    .board-grid {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr) 80px;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 24px;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
     }
-    .led-on {
-      background-color: #10b981 !important;
-      box-shadow: 0 0 8px #10b981;
-      animation: ledPulse 1.4s ease-in-out infinite;
+
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .stat-box {
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .stat-box-grow {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 8px 6px;
+      min-height: 0;
+    }
+
+    .stat-label {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .stat-val {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .stat-val-accent {
+      color: var(--accent);
+    }
+
+    .stat-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--divider);
+      margin: 4px 0;
+    }
+
+    .move-square-btn {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 68px;
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: auto;
+      flex-shrink: 0;
+    }
+
+    /* Center Recessed Playfield */
+    .board-wrapper {
+      position: relative;
+      border-radius: 16px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      min-height: 0;
     }
 
     canvas {
       display: block;
     }
+
+    #game-canvas {
+      border-radius: 12px;
+      aspect-ratio: 1 / 2;
+    }
+
+    .mini-canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    /* Overlay */
+    .game-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: var(--overlay-bg);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      z-index: 20;
+    }
+    .game-overlay.hidden {
+      display: none;
+    }
+
+    .overlay-badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .overlay-title {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .overlay-sub {
+      margin: 0 0 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      max-width: 190px;
+    }
+
+    .overlay-play-btn {
+      padding: 11px 28px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .overlay-hint {
+      margin: 12px 0 0;
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
+    /* Bottom 4-Button Tray */
+    .bottom-tray {
+      width: 100%;
+      max-width: 580px;
+      border-radius: 18px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tray-btn {
+      padding: 12px 6px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    @media (max-width: 420px) {
+      .board-grid {
+        grid-template-columns: 72px minmax(0, 1fr) 66px;
+        gap: 8px;
+        padding: 10px;
+      }
+      .overlay-hint {
+        display: none;
+      }
+      .tray-btn {
+        font-size: 10px;
+        padding: 11px 4px;
+      }
+    }
   </style>
 </head>
-<body class="flex flex-col items-center justify-between p-2 sm:p-3">
+<body>
 
-  <!-- Main Single-Screen Container -->
-  <div class="w-full max-w-[460px] h-full flex flex-col justify-between gap-2">
-
-    <!-- 1. Compact Header Bar -->
-    <header class="flex items-center justify-between px-1 shrink-0">
-      <div class="flex items-center gap-2">
-        <span id="status-led" class="w-2.5 h-2.5 rounded-full bg-zinc-500 transition-colors"></span>
-        <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-theme-primary">BLOCK STACK</h1>
-          <p class="text-[9px] uppercase tracking-widest text-theme-muted font-bold mt-0.5">3D Studio Puzzle</p>
-        </div>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand">
+      <span id="status-led" class="status-led"></span>
+      <div>
+        <h1 class="brand-title">BLOCK STACK</h1>
+        <p class="brand-sub">3D Studio Puzzle</p>
       </div>
+    </div>
+    <div class="header-actions">
+      <button id="btn-sound" type="button" class="btn-3d icon-btn" aria-label="Toggle Sound" title="Toggle Sound">🔊</button>
+      <button id="btn-rotate-top" type="button" class="btn-3d icon-btn" aria-label="Rotate Piece" title="Rotate">↻</button>
+      <button id="btn-theme" type="button" class="btn-3d icon-btn" aria-label="Toggle Day or Night Mode" title="Day / Night">☀️</button>
+    </div>
+  </header>
 
-      <div class="flex items-center gap-1.5">
-        <button id="sound-btn" type="button" class="btn-3d w-9 h-9 rounded-xl flex items-center justify-center text-sm" title="Toggle Sound" aria-label="Toggle Sound">
-          <span id="sound-icon">🔊</span>
-        </button>
-        <button id="pause-btn" type="button" class="btn-3d w-9 h-9 rounded-xl flex items-center justify-center text-xs font-extrabold" title="Pause / Resume" aria-label="Pause or Resume">
-          <span id="pause-icon">⏸</span>
-        </button>
-        <button id="restart-btn" type="button" class="btn-3d w-9 h-9 rounded-xl flex items-center justify-center text-sm font-bold" title="Restart Game" aria-label="Restart Game">
-          ↺
-        </button>
-        <button id="theme-toggle-btn" type="button" class="btn-3d w-9 h-9 rounded-xl flex items-center justify-center text-sm" title="Switch Day / Night Mode" aria-label="Toggle Night or Day Mode">
-          <span id="theme-icon">☀️</span>
-        </button>
-      </div>
-    </header>
+  <!-- Unified Main Card (Left/Right Square Controls Inside) -->
+  <div class="arena-row">
+    <main class="card-3d board-grid">
 
-    <!-- 2. Main Playfield Area (Hold + Board + Next/Stats) -->
-    <main class="card-3d rounded-3xl p-2 sm:p-3 flex-1 min-h-0 flex items-stretch justify-center gap-2 sm:gap-2.5">
-
-      <!-- Left Column: Hold + Stats -->
-      <div class="w-[74px] sm:w-[86px] flex flex-col gap-2 shrink-0">
-        <!-- Hold Piece Box -->
-        <div class="recess-3d rounded-2xl p-1.5 flex flex-col items-center">
-          <span class="text-[9px] font-bold uppercase tracking-wider text-theme-muted mb-1">Hold</span>
-          <canvas id="hold-canvas" width="64" height="52" class="w-full h-auto"></canvas>
+      <!-- Left Column: HOLD, SCORE, BEST, LEVEL & LINES, Move Left -->
+      <div class="side-col">
+        <div class="well-3d stat-box">
+          <div class="stat-label" style="margin-bottom:4px;">Hold</div>
+          <canvas id="hold-canvas" width="68" height="52" class="mini-canvas"></canvas>
         </div>
-
-        <!-- Score -->
-        <div class="recess-3d rounded-2xl p-2 flex flex-col items-center text-center">
-          <span class="text-[9px] font-bold uppercase tracking-wider text-theme-muted">Score</span>
-          <span id="score-val" class="font-mono-num text-xs sm:text-sm font-extrabold text-theme-primary leading-tight mt-0.5">0</span>
+        <div class="well-3d stat-box">
+          <div class="stat-label">Score</div>
+          <div id="score-val" class="stat-val mono">0</div>
         </div>
-
-        <!-- Best -->
-        <div class="recess-3d rounded-2xl p-2 flex flex-col items-center text-center">
-          <span class="text-[9px] font-bold uppercase tracking-wider text-accent">Best</span>
-          <span id="best-val" class="font-mono-num text-xs sm:text-sm font-extrabold text-accent leading-tight mt-0.5">0</span>
+        <div class="well-3d stat-box">
+          <div class="stat-label">Best</div>
+          <div id="best-val" class="stat-val stat-val-accent mono">0</div>
         </div>
-
-        <!-- Level & Lines -->
-        <div class="recess-3d rounded-2xl p-2 flex flex-col items-center text-center mt-auto gap-1.5">
+        <div class="well-3d stat-box">
           <div>
-            <span class="block text-[9px] font-bold uppercase tracking-wider text-theme-muted">Level</span>
-            <span id="level-val" class="font-mono-num text-xs sm:text-sm font-extrabold text-theme-primary leading-none">1</span>
+            <div class="stat-label">Level</div>
+            <div id="level-val" class="stat-val mono">1</div>
           </div>
-          <div class="w-full h-px bg-zinc-500/20"></div>
+          <div class="stat-divider"></div>
           <div>
-            <span class="block text-[9px] font-bold uppercase tracking-wider text-theme-muted">Lines</span>
-            <span id="lines-val" class="font-mono-num text-xs sm:text-sm font-extrabold text-theme-primary leading-none">0</span>
+            <div class="stat-label">Lines</div>
+            <div id="lines-val" class="stat-val mono">0</div>
           </div>
         </div>
+        <button id="btn-left" type="button" class="btn-3d move-square-btn" aria-label="Move Left">◀</button>
       </div>
 
-      <!-- Center: Recessed 10x20 Canvas Well -->
-      <div id="board-wrapper" class="recess-3d relative flex-1 min-w-0 rounded-2xl p-1 flex items-center justify-center overflow-hidden">
-        <canvas id="game-canvas" class="rounded-xl"></canvas>
+      <!-- Center 10x20 Playfield -->
+      <div id="board-wrapper" class="well-3d board-wrapper">
+        <canvas id="game-canvas"></canvas>
 
         <!-- Start / Pause / Game Over Overlay -->
-        <div id="game-overlay" class="game-overlay absolute inset-0 rounded-2xl flex flex-col items-center justify-center p-4 text-center z-20 transition-opacity duration-200">
-          <div id="overlay-badge" class="text-[10px] font-extrabold uppercase tracking-widest text-accent mb-1">Studio Arcade</div>
-          <h2 id="overlay-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-theme-primary leading-none mb-2">BLOCK STACK</h2>
-          <p id="overlay-sub" class="text-xs text-theme-secondary mb-4 max-w-[190px]">Smooth 3D blocks, ghost guide, wall kicks & touch controls.</p>
-
-          <!-- Game Over Stats Summary (hidden on start) -->
-          <div id="overlay-stats" class="hidden w-full max-w-[200px] grid grid-cols-2 gap-1.5 mb-4">
-            <div class="recess-3d rounded-xl py-1.5 px-2">
-              <span class="block text-[9px] uppercase text-theme-muted font-bold">Score</span>
-              <span id="ov-score" class="font-mono-num text-sm font-extrabold text-theme-primary">0</span>
-            </div>
-            <div class="recess-3d rounded-xl py-1.5 px-2">
-              <span class="block text-[9px] uppercase text-accent font-bold">Best</span>
-              <span id="ov-best" class="font-mono-num text-sm font-extrabold text-accent">0</span>
-            </div>
-            <div class="recess-3d rounded-xl py-1.5 px-2">
-              <span class="block text-[9px] uppercase text-theme-muted font-bold">Lines</span>
-              <span id="ov-lines" class="font-mono-num text-sm font-extrabold text-theme-primary">0</span>
-            </div>
-            <div class="recess-3d rounded-xl py-1.5 px-2">
-              <span class="block text-[9px] uppercase text-theme-muted font-bold">Level</span>
-              <span id="ov-level" class="font-mono-num text-sm font-extrabold text-theme-primary">1</span>
-            </div>
-          </div>
-
-          <button id="overlay-btn" type="button" class="btn-3d-emerald px-7 py-3 rounded-2xl font-extrabold text-sm uppercase tracking-wider">
-            Play
-          </button>
-
-          <p class="text-[9px] text-theme-muted mt-3 hidden sm:block">
-            ← → Move · ↑/W Rotate · ↓ Soft · Space Drop · C Hold
-          </p>
+        <div id="overlay" class="game-overlay">
+          <div class="overlay-badge">Studio Arcade</div>
+          <h2 id="overlay-title" class="overlay-title">BLOCK STACK</h2>
+          <p id="overlay-sub" class="overlay-sub">Smooth 3D blocks, ghost guide, wall kicks &amp; hold.</p>
+          <button id="btn-play" type="button" class="btn-emerald overlay-play-btn">Play</button>
+          <p class="overlay-hint">← → Move · ↑/W Rotate · Space Drop · C Hold · P Pause</p>
         </div>
       </div>
 
-      <!-- Right Column: Next Pieces Queue -->
-      <div class="w-[62px] sm:w-[74px] flex flex-col gap-2 shrink-0">
-        <div class="recess-3d rounded-2xl p-1.5 flex flex-col items-center gap-1.5 flex-1">
-          <span class="text-[9px] font-bold uppercase tracking-wider text-theme-muted">Next</span>
-          <canvas id="next-canvas" width="56" height="168" class="w-full h-auto"></canvas>
+      <!-- Right Column: NEXT Queue, Move Right -->
+      <div class="side-col">
+        <div class="well-3d stat-box stat-box-grow">
+          <div class="stat-label" style="margin-bottom:6px;">Next</div>
+          <canvas id="next-canvas" width="58" height="190" class="mini-canvas"></canvas>
         </div>
+        <button id="btn-right" type="button" class="btn-3d move-square-btn" aria-label="Move Right">▶</button>
       </div>
 
     </main>
-
-    <!-- 3. Tactile 3D Touch Controls (Mobile-first) -->
-    <footer class="card-3d rounded-3xl p-2 shrink-0 flex flex-col gap-2">
-      <!-- Top Action Row: Hold / Rotate / Slam -->
-      <div class="grid grid-cols-3 gap-2">
-        <button id="ctrl-hold" type="button" class="btn-3d h-11 rounded-2xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1">
-          <span>⇄</span><span>Hold</span>
-        </button>
-        <button id="ctrl-rotate" type="button" class="btn-3d-emerald h-11 rounded-2xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1">
-          <span>↻</span><span>Rotate</span>
-        </button>
-        <button id="ctrl-slam" type="button" class="btn-3d-amber h-11 rounded-2xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1">
-          <span>⤓</span><span>Drop</span>
-        </button>
-      </div>
-
-      <!-- Bottom Move Row: Left / Pause-Resume / Right -->
-      <div class="grid grid-cols-3 gap-2">
-        <button id="ctrl-left" type="button" class="btn-3d h-12 rounded-2xl font-extrabold text-xl flex items-center justify-center" aria-label="Move Left">
-          ◀
-        </button>
-        <button id="btn-pause" type="button" class="btn-3d h-12 rounded-2xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1" aria-label="Pause or Resume Game">
-          <span id="btn-pause-icon">⏸</span><span id="btn-pause-label">PAUSE</span>
-        </button>
-        <button id="ctrl-right" type="button" class="btn-3d h-12 rounded-2xl font-extrabold text-xl flex items-center justify-center" aria-label="Move Right">
-          ▶
-        </button>
-      </div>
-    </footer>
-
   </div>
+
+  <!-- Clean 4-Button Bottom Tray -->
+  <section class="card-3d bottom-tray">
+    <button id="btn-hold" type="button" class="btn-3d tray-btn">⇄ Hold</button>
+    <button id="btn-rotate" type="button" class="btn-emerald tray-btn">↻ Rotate</button>
+    <button id="btn-drop" type="button" class="btn-amber tray-btn">⬇ Drop</button>
+    <button id="btn-pause" type="button" class="btn-3d tray-btn">⏸ Pause</button>
+  </section>
 
   <script>
     (() => {
       'use strict';
 
       // ==========================================
-      // CONSTANTS & THEME
+      // CONSTANTS & THEME KEYS
       // ==========================================
-      const THEME_KEY = 'studio-tuner-theme';
-      const HIGH_SCORE_KEY = 'block-stack-high-score';
-      const SOUND_KEY = 'block-stack-sound';
-
       const COLS = 10;
       const ROWS = 20;
+      const THEME_KEY = 'studio-tuner-theme';
+      const BEST_KEY = 'block-stack-best';
 
-      // 7 standard Tetrominoes with vibrant 3D bevel color palettes
       const TETROMINOES = {
-        I: {
-          matrix: [
-            [0, 0, 0, 0],
-            [1, 1, 1, 1],
-            [0, 0, 0, 0],
-            [0, 0, 0, 0]
-          ],
-          base: '#06b6d4', light: '#67e8f9', dark: '#0e7490', glow: 'rgba(6,182,212,0.45)'
-        },
-        J: {
-          matrix: [
-            [1, 0, 0],
-            [1, 1, 1],
-            [0, 0, 0]
-          ],
-          base: '#3b82f6', light: '#93c5fd', dark: '#1d4ed8', glow: 'rgba(59,130,246,0.45)'
-        },
-        L: {
-          matrix: [
-            [0, 0, 1],
-            [1, 1, 1],
-            [0, 0, 0]
-          ],
-          base: '#f97316', light: '#fdba74', dark: '#c2410c', glow: 'rgba(249,115,22,0.45)'
-        },
-        O: {
-          matrix: [
-            [1, 1],
-            [1, 1]
-          ],
-          base: '#eab308', light: '#fef08a', dark: '#a16207', glow: 'rgba(234,179,8,0.45)'
-        },
-        S: {
-          matrix: [
-            [0, 1, 1],
-            [1, 1, 0],
-            [0, 0, 0]
-          ],
-          base: '#10b981', light: '#6ee7b7', dark: '#047857', glow: 'rgba(16,185,129,0.45)'
-        },
-        T: {
-          matrix: [
-            [0, 1, 0],
-            [1, 1, 1],
-            [0, 0, 0]
-          ],
-          base: '#a855f7', light: '#d8b4fe', dark: '#7e22ce', glow: 'rgba(168,85,247,0.45)'
-        },
-        Z: {
-          matrix: [
-            [1, 1, 0],
-            [0, 1, 1],
-            [0, 0, 0]
-          ],
-          base: '#ef4444', light: '#fca5a5', dark: '#b91c1c', glow: 'rgba(239,68,68,0.45)'
-        }
+        I: { matrix: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]], base: '#06b6d4', light: '#67e8f9', dark: '#0e7490' },
+        J: { matrix: [[1,0,0],[1,1,1],[0,0,0]], base: '#3b82f6', light: '#93c5fd', dark: '#1d4ed8' },
+        L: { matrix: [[0,0,1],[1,1,1],[0,0,0]], base: '#f97316', light: '#fdba74', dark: '#c2410c' },
+        O: { matrix: [[1,1],[1,1]], base: '#eab308', light: '#fef08a', dark: '#a16207' },
+        S: { matrix: [[0,1,1],[1,1,0],[0,0,0]], base: '#10b981', light: '#6ee7b7', dark: '#047857' },
+        T: { matrix: [[0,1,0],[1,1,1],[0,0,0]], base: '#a855f7', light: '#d8b4fe', dark: '#7e22ce' },
+        Z: { matrix: [[1,1,0],[0,1,1],[0,0,0]], base: '#ef4444', light: '#fca5a5', dark: '#b91c1c' }
       };
-
       const PIECE_KEYS = Object.keys(TETROMINOES);
-
-      // Standard wall kick offsets to try when rotating near edges or blocks
-      const WALL_KICKS = [
-        [0, 0], [-1, 0], [1, 0], [-2, 0], [2, 0], [0, -1], [-1, -1], [1, -1]
-      ];
+      const WALL_KICKS = [[0, 0], [-1, 0], [1, 0], [-2, 0], [2, 0], [0, -1]];
 
       // ==========================================
-      // DOM REFERENCES
+      // DOM & CANVAS REFERENCES
       // ==========================================
-      const els = {
-        html: document.documentElement,
-        themeToggleBtn: document.getElementById('theme-toggle-btn'),
-        themeIcon: document.getElementById('theme-icon'),
-        soundBtn: document.getElementById('sound-btn'),
-        soundIcon: document.getElementById('sound-icon'),
-        pauseBtn: document.getElementById('pause-btn'),
-        pauseIcon: document.getElementById('pause-icon'),
-        restartBtn: document.getElementById('restart-btn'),
-        statusLed: document.getElementById('status-led'),
-        boardWrapper: document.getElementById('board-wrapper'),
-        canvas: document.getElementById('game-canvas'),
-        holdCanvas: document.getElementById('hold-canvas'),
-        nextCanvas: document.getElementById('next-canvas'),
-        scoreVal: document.getElementById('score-val'),
-        bestVal: document.getElementById('best-val'),
-        levelVal: document.getElementById('level-val'),
-        linesVal: document.getElementById('lines-val'),
-        overlay: document.getElementById('game-overlay'),
-        overlayBadge: document.getElementById('overlay-badge'),
-        overlayTitle: document.getElementById('overlay-title'),
-        overlaySub: document.getElementById('overlay-sub'),
-        overlayStats: document.getElementById('overlay-stats'),
-        ovScore: document.getElementById('ov-score'),
-        ovBest: document.getElementById('ov-best'),
-        ovLines: document.getElementById('ov-lines'),
-        ovLevel: document.getElementById('ov-level'),
-        overlayBtn: document.getElementById('overlay-btn'),
-        ctrlLeft: document.getElementById('ctrl-left'),
-        ctrlRight: document.getElementById('ctrl-right'),
-        btnPause: document.getElementById('btn-pause'),
-        btnPauseIcon: document.getElementById('btn-pause-icon'),
-        btnPauseLabel: document.getElementById('btn-pause-label'),
-        ctrlRotate: document.getElementById('ctrl-rotate'),
-        ctrlSlam: document.getElementById('ctrl-slam'),
-        ctrlHold: document.getElementById('ctrl-hold')
-      };
+      const boardWrapper = document.getElementById('board-wrapper');
+      const canvas = document.getElementById('game-canvas');
+      const ctx = canvas.getContext('2d');
+      const holdCanvas = document.getElementById('hold-canvas');
+      const holdCtx = holdCanvas.getContext('2d');
+      const nextCanvas = document.getElementById('next-canvas');
+      const nextCtx = nextCanvas.getContext('2d');
 
-      const ctx = els.canvas.getContext('2d');
-      const holdCtx = els.holdCanvas.getContext('2d');
-      const nextCtx = els.nextCanvas.getContext('2d');
+      const scoreEl = document.getElementById('score-val');
+      const bestEl = document.getElementById('best-val');
+      const levelEl = document.getElementById('level-val');
+      const linesEl = document.getElementById('lines-val');
+      const overlay = document.getElementById('overlay');
+      const overlayTitle = document.getElementById('overlay-title');
+      const overlaySub = document.getElementById('overlay-sub');
+      const playBtn = document.getElementById('btn-play');
+      const pauseBtn = document.getElementById('btn-pause');
+      const themeBtn = document.getElementById('btn-theme');
+      const soundBtn = document.getElementById('btn-sound');
+      const statusLed = document.getElementById('status-led');
 
       // ==========================================
-      // GAME STATE
+      // STATE
       // ==========================================
       let cellSize = 24;
-      let board = createEmptyBoard();
+      let board = createBoard();
       let bag = [];
-      let nextQueue = [];
-      let currentPiece = null;
-      let holdPieceType = null;
+      let queue = [];
+      let piece = null;
+      let holdType = null;
       let canHold = true;
-
       let score = 0;
-      let highScore = 0;
+      let best = 0;
       let lines = 0;
       let level = 1;
-
-      let state = 'start'; // 'start' | 'playing' | 'paused' | 'gameover'
-      let soundEnabled = true;
-      let audioCtx = null;
-
-      // Smooth falling & animation state
-      let dropAccumulator = 0;
-      let lastFrameTime = 0;
+      let state = 'idle'; // idle | playing | paused | over
+      let dropAccum = 0;
       let lockTimer = 0;
-      const LOCK_DELAY = 0.42; // seconds before locking when grounded
-      let visualX = 0; // smoothed X for fluid horizontal glide
-      let softDropping = false;
-
-      // Line clear flash & particles
-      let clearingRows = [];
-      let clearFlashTimer = 0;
-      const CLEAR_FLASH_DURATION = 0.22;
+      const LOCK_DELAY = 0.42;
+      let visualX = 0;
+      let lastTime = 0;
+      let soundOn = true;
+      let audioCtx = null;
       let particles = [];
       let shakeTimer = 0;
-
-      // Keyboard DAS/ARR feel
-      const DAS_DELAY = 0.14;
-      const ARR_RATE = 0.04;
-      let keyHeld = { left: false, right: false, down: false };
-      let dasTimer = { left: 0, right: 0 };
+      let clearingRows = [];
+      let clearFlashTimer = 0;
+      const CLEAR_FLASH_DURATION = 0.2;
+      const keyHeld = { left: false, right: false };
+      const dasTimer = { left: 0, right: 0 };
 
       // ==========================================
       // THEME & PERSISTENCE
       // ==========================================
-      function applyTheme(theme) {
-        const next = theme === 'day' ? 'day' : 'night';
-        els.html.setAttribute('data-theme', next);
-        els.themeIcon.textContent = next === 'day' ? '🌙' : '☀️';
-        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+      function applyTheme(t) {
+        const theme = t === 'day' ? 'day' : 'night';
+        document.documentElement.setAttribute('data-theme', theme);
+        themeBtn.textContent = theme === 'day' ? '🌙' : '☀️';
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
         render();
         renderPreviews();
       }
@@ -507,33 +613,30 @@
         applyTheme(saved);
       }
 
-      function loadPrefs() {
+      function loadBest() {
         try {
-          const hs = parseInt(localStorage.getItem(HIGH_SCORE_KEY), 10);
-          if (Number.isFinite(hs) && hs > 0) highScore = hs;
-          const snd = localStorage.getItem(SOUND_KEY);
-          if (snd === 'off') soundEnabled = false;
+          const val = parseInt(localStorage.getItem(BEST_KEY), 10);
+          if (Number.isFinite(val) && val > 0) best = val;
         } catch (_) {}
-        els.bestVal.textContent = highScore.toLocaleString();
-        els.soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+        bestEl.textContent = best.toLocaleString();
       }
 
-      function saveHighScore() {
-        if (score > highScore) {
-          highScore = score;
-          els.bestVal.textContent = highScore.toLocaleString();
-          try { localStorage.setItem(HIGH_SCORE_KEY, String(highScore)); } catch (_) {}
+      function saveBest() {
+        if (score > best) {
+          best = score;
+          bestEl.textContent = best.toLocaleString();
+          try { localStorage.setItem(BEST_KEY, String(best)); } catch (_) {}
         }
       }
 
       // ==========================================
       // WEB AUDIO API SOUND EFFECTS
       // ==========================================
-      function playSfx(type) {
-        if (!soundEnabled) return;
+      function playSfx(kind) {
+        if (!soundOn) return;
         try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!audioCtx) audioCtx = new AudioCtx();
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) audioCtx = new AC();
           if (audioCtx.state === 'suspended') audioCtx.resume();
           const now = audioCtx.currentTime;
 
@@ -542,62 +645,53 @@
           osc.connect(gain);
           gain.connect(audioCtx.destination);
 
-          if (type === 'move') {
+          if (kind === 'move') {
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(220, now);
             osc.frequency.exponentialRampToValueAtTime(160, now + 0.04);
             gain.gain.setValueAtTime(0.06, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
             osc.start(now); osc.stop(now + 0.05);
-          } else if (type === 'rotate') {
+          } else if (kind === 'rotate') {
             osc.type = 'sine';
             osc.frequency.setValueAtTime(340, now);
             osc.frequency.exponentialRampToValueAtTime(520, now + 0.06);
             gain.gain.setValueAtTime(0.08, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
             osc.start(now); osc.stop(now + 0.075);
-          } else if (type === 'land') {
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(135, now);
-            osc.frequency.exponentialRampToValueAtTime(58, now + 0.09);
-            gain.gain.setValueAtTime(0.14, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-            osc.start(now); osc.stop(now + 0.11);
-          } else if (type === 'drop') {
+          } else if (kind === 'drop') {
             osc.type = 'square';
-            osc.frequency.setValueAtTime(180, now);
+            osc.frequency.setValueAtTime(175, now);
             osc.frequency.exponentialRampToValueAtTime(52, now + 0.11);
-            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.setValueAtTime(0.11, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
             osc.start(now); osc.stop(now + 0.13);
-          } else if (type === 'clear') {
-            const notes = [523.25, 659.25, 783.99, 1046.5];
-            notes.forEach((freq, i) => {
+          } else if (kind === 'land') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(135, now);
+            osc.frequency.exponentialRampToValueAtTime(60, now + 0.08);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.start(now); osc.stop(now + 0.1);
+          } else if (kind === 'clear') {
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
               const o = audioCtx.createOscillator();
               const g = audioCtx.createGain();
               o.type = 'triangle';
               o.frequency.setValueAtTime(freq, now + i * 0.045);
-              g.gain.setValueAtTime(0.1, now + i * 0.045);
+              g.gain.setValueAtTime(0.09, now + i * 0.045);
               g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.18);
               o.connect(g); g.connect(audioCtx.destination);
               o.start(now + i * 0.045);
               o.stop(now + i * 0.045 + 0.2);
             });
-          } else if (type === 'hold') {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(420, now);
-            osc.frequency.exponentialRampToValueAtTime(280, now + 0.06);
-            gain.gain.setValueAtTime(0.07, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-            osc.start(now); osc.stop(now + 0.075);
-          } else if (type === 'gameover') {
-            const notes = [330, 293.66, 261.63, 196];
-            notes.forEach((freq, i) => {
+          } else if (kind === 'gameover') {
+            [330, 293.66, 261.63, 196].forEach((freq, i) => {
               const o = audioCtx.createOscillator();
               const g = audioCtx.createGain();
               o.type = 'sawtooth';
               o.frequency.setValueAtTime(freq, now + i * 0.1);
-              g.gain.setValueAtTime(0.07, now + i * 0.1);
+              g.gain.setValueAtTime(0.06, now + i * 0.1);
               g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.22);
               o.connect(g); g.connect(audioCtx.destination);
               o.start(now + i * 0.1);
@@ -608,51 +702,30 @@
       }
 
       // ==========================================
-      // BOARD & PIECE HELPERS
+      // GAME LOGIC
       // ==========================================
-      function createEmptyBoard() {
+      function createBoard() {
         return Array.from({ length: ROWS }, () => Array(COLS).fill(null));
       }
 
-      function cloneMatrix(m) {
-        return m.map(row => row.slice());
-      }
-
       function refillBag() {
-        const nextBag = PIECE_KEYS.slice();
-        for (let i = nextBag.length - 1; i > 0; i--) {
+        const next = PIECE_KEYS.slice();
+        for (let i = next.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          [nextBag[i], nextBag[j]] = [nextBag[j], nextBag[i]];
+          [next[i], next[j]] = [next[j], next[i]];
         }
-        bag.push(...nextBag);
+        bag.push(...next);
       }
 
       function ensureQueue() {
-        while (nextQueue.length < 3) {
-          if (bag.length === 0) refillBag();
-          nextQueue.push(bag.shift());
+        while (queue.length < 3) {
+          if (!bag.length) refillBag();
+          queue.push(bag.shift());
         }
       }
 
-      function spawnPiece(typeOverride = null) {
-        ensureQueue();
-        const type = typeOverride || nextQueue.shift();
-        ensureQueue();
-
-        const template = TETROMINOES[type];
-        const matrix = cloneMatrix(template.matrix);
-        const x = Math.floor((COLS - matrix[0].length) / 2);
-        const y = type === 'I' ? -1 : 0;
-
-        currentPiece = { type, matrix, x, y };
-        visualX = x;
-        dropAccumulator = 0;
-        lockTimer = 0;
-
-        if (collides(currentPiece.matrix, currentPiece.x, currentPiece.y)) {
-          triggerGameOver();
-        }
-        renderPreviews();
+      function cloneMatrix(m) {
+        return m.map(r => r.slice());
       }
 
       function collides(matrix, px, py) {
@@ -668,175 +741,92 @@
         return false;
       }
 
-      function rotateMatrix(matrix, dir = 1) {
+      function rotateMatrix(matrix) {
         const N = matrix.length;
-        const rotated = Array.from({ length: N }, () => Array(N).fill(0));
+        const out = Array.from({ length: N }, () => Array(N).fill(0));
         for (let r = 0; r < N; r++) {
           for (let c = 0; c < N; c++) {
-            if (dir === 1) {
-              rotated[c][N - 1 - r] = matrix[r][c];
-            } else {
-              rotated[N - 1 - c][r] = matrix[r][c];
-            }
+            out[c][N - 1 - r] = matrix[r][c];
           }
         }
-        return rotated;
+        return out;
       }
 
       function getGhostY() {
-        if (!currentPiece) return 0;
-        let gy = currentPiece.y;
-        while (!collides(currentPiece.matrix, currentPiece.x, gy + 1)) {
-          gy++;
-        }
+        if (!piece) return 0;
+        let gy = piece.y;
+        while (!collides(piece.matrix, piece.x, gy + 1)) gy++;
         return gy;
       }
 
-      function getDropInterval() {
-        // Smooth speed curve (seconds per row)
-        return Math.max(0.08, Math.pow(0.84, level - 1) * 0.82);
-      }
-
-      // ==========================================
-      // PLAYER ACTIONS
-      // ==========================================
-      function moveHorizontal(dx) {
-        if (state !== 'playing' || !currentPiece || clearingRows.length > 0) return false;
-        if (!collides(currentPiece.matrix, currentPiece.x + dx, currentPiece.y)) {
-          currentPiece.x += dx;
-          playSfx('move');
-          if (!collides(currentPiece.matrix, currentPiece.x, currentPiece.y + 1)) {
-            lockTimer = 0;
-          }
-          return true;
-        }
-        return false;
-      }
-
-      function rotatePiece(dir = 1) {
-        if (state !== 'playing' || !currentPiece || clearingRows.length > 0) return;
-        if (currentPiece.type === 'O') return;
-
-        const rotated = rotateMatrix(currentPiece.matrix, dir);
-        for (const [kx, ky] of WALL_KICKS) {
-          if (!collides(rotated, currentPiece.x + kx, currentPiece.y + ky)) {
-            currentPiece.matrix = rotated;
-            currentPiece.x += kx;
-            currentPiece.y += ky;
-            lockTimer = Math.max(0, lockTimer - 0.1);
-            playSfx('rotate');
-            return;
-          }
-        }
-      }
-
-      function holdPiece() {
-        if (state !== 'playing' || !currentPiece || !canHold || clearingRows.length > 0) return;
-        playSfx('hold');
-        const currentType = currentPiece.type;
-        if (holdPieceType === null) {
-          holdPieceType = currentType;
-          spawnPiece();
-        } else {
-          const swap = holdPieceType;
-          holdPieceType = currentType;
-          spawnPiece(swap);
-        }
-        canHold = false;
+      function spawnPiece(overrideType = null) {
+        ensureQueue();
+        const type = overrideType || queue.shift();
+        ensureQueue();
+        const matrix = cloneMatrix(TETROMINOES[type].matrix);
+        const x = Math.floor((COLS - matrix[0].length) / 2);
+        const y = type === 'I' ? -1 : 0;
+        piece = { type, matrix, x, y };
+        visualX = x;
+        dropAccum = 0;
+        lockTimer = 0;
         renderPreviews();
-      }
 
-      function hardDrop() {
-        if (state !== 'playing' || !currentPiece || clearingRows.length > 0) return;
-        const gy = getGhostY();
-        const dist = gy - currentPiece.y;
-        currentPiece.y = gy;
-        score += dist * 2;
-        updateStatsUI();
-
-        // Spawn subtle impact particles
-        const color = TETROMINOES[currentPiece.type].light;
-        spawnImpactParticles(currentPiece, color);
-        shakeTimer = 0.08;
-        playSfx('drop');
-        lockPiece();
-      }
-
-      function spawnImpactParticles(piece, color) {
-        const pxBase = piece.x * cellSize;
-        const pyBase = piece.y * cellSize;
-        for (let r = 0; r < piece.matrix.length; r++) {
-          for (let c = 0; c < piece.matrix[r].length; c++) {
-            if (!piece.matrix[r][c]) continue;
-            for (let i = 0; i < 2; i++) {
-              particles.push({
-                x: pxBase + (c + Math.random()) * cellSize,
-                y: pyBase + (r + 1) * cellSize,
-                vx: (Math.random() - 0.5) * 90,
-                vy: -Math.random() * 60 - 15,
-                size: 2.5 + Math.random() * 2.5,
-                life: 0.25 + Math.random() * 0.2,
-                maxLife: 0.45,
-                color
-              });
-            }
-          }
+        if (collides(piece.matrix, piece.x, piece.y)) {
+          state = 'over';
+          saveBest();
+          playSfx('gameover');
+          statusLed.className = 'status-led is-over';
+          overlayTitle.textContent = 'GAME OVER';
+          overlaySub.textContent = `Score: ${score.toLocaleString()}`;
+          playBtn.textContent = 'Retry';
+          overlay.classList.remove('hidden');
         }
       }
 
-      function spawnLineClearParticles(rowIdx) {
-        for (let c = 0; c < COLS; c++) {
-          const type = board[rowIdx][c];
-          const color = type ? TETROMINOES[type].light : '#10b981';
-          for (let i = 0; i < 3; i++) {
-            particles.push({
-              x: (c + Math.random()) * cellSize,
-              y: (rowIdx + Math.random()) * cellSize,
-              vx: (Math.random() - 0.5) * 140,
-              vy: (Math.random() - 0.7) * 110,
-              size: 3 + Math.random() * 3.5,
-              life: 0.35 + Math.random() * 0.25,
-              maxLife: 0.6,
-              color
-            });
-          }
+      function spawnParticles(px, py, color, count = 4) {
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: px,
+            y: py,
+            vx: (Math.random() - 0.5) * 120,
+            vy: -Math.random() * 110 - 20,
+            size: 2.5 + Math.random() * 3,
+            life: 0.35 + Math.random() * 0.2,
+            maxLife: 0.55,
+            color
+          });
         }
       }
 
       function lockPiece() {
-        const { matrix, x, y, type } = currentPiece;
-        let aboveTop = false;
+        const { matrix, x, y, type } = piece;
         for (let r = 0; r < matrix.length; r++) {
           for (let c = 0; c < matrix[r].length; c++) {
             if (!matrix[r][c]) continue;
             const by = y + r;
             const bx = x + c;
-            if (by < 0) {
-              aboveTop = true;
-            } else if (by < ROWS && bx >= 0 && bx < COLS) {
+            if (by >= 0 && by < ROWS && bx >= 0 && bx < COLS) {
               board[by][bx] = type;
             }
           }
         }
 
-        if (aboveTop) {
-          triggerGameOver();
-          return;
-        }
-
-        // Check completed rows
         const fullRows = [];
         for (let r = 0; r < ROWS; r++) {
-          if (board[r].every(cell => cell !== null)) {
-            fullRows.push(r);
-          }
+          if (board[r].every(Boolean)) fullRows.push(r);
         }
 
         canHold = true;
         if (fullRows.length > 0) {
           clearingRows = fullRows;
           clearFlashTimer = CLEAR_FLASH_DURATION;
-          fullRows.forEach(r => spawnLineClearParticles(r));
+          fullRows.forEach(r => {
+            for (let c = 0; c < COLS; c++) {
+              const t = board[r][c];
+              if (t) spawnParticles((c + 0.5) * cellSize, (r + 0.5) * cellSize, TETROMINOES[t].light, 2);
+            }
+          });
           playSfx('clear');
         } else {
           playSfx('land');
@@ -846,7 +836,6 @@
 
       function finalizeLineClear() {
         const count = clearingRows.length;
-        // Remove full rows & shift down
         clearingRows.sort((a, b) => a - b);
         for (let i = clearingRows.length - 1; i >= 0; i--) {
           board.splice(clearingRows[i], 1);
@@ -854,130 +843,131 @@
         for (let i = 0; i < count; i++) {
           board.unshift(Array(COLS).fill(null));
         }
-
-        const scoreTable = [0, 100, 300, 500, 800];
-        score += (scoreTable[count] || 800) * level;
+        score += [0, 100, 300, 500, 800][count] * level;
         lines += count;
         level = Math.floor(lines / 10) + 1;
-
-        updateStatsUI();
-        saveHighScore();
-
+        saveBest();
+        updateHud();
         clearingRows = [];
         spawnPiece();
       }
 
-      // ==========================================
-      // GAME STATE CONTROL
-      // ==========================================
-      function updateStatsUI() {
-        els.scoreVal.textContent = score.toLocaleString();
-        els.linesVal.textContent = lines.toLocaleString();
-        els.levelVal.textContent = level.toString();
-        if (score > highScore) {
-          els.bestVal.textContent = score.toLocaleString();
+      function move(dx) {
+        if (state !== 'playing' || !piece || clearingRows.length > 0) return;
+        if (!collides(piece.matrix, piece.x + dx, piece.y)) {
+          piece.x += dx;
+          if (!collides(piece.matrix, piece.x, piece.y + 1)) lockTimer = 0;
+          playSfx('move');
         }
       }
 
-      function showOverlay(mode) {
-        els.overlay.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
-        if (mode === 'start') {
-          els.overlayBadge.textContent = 'Studio Arcade';
-          els.overlayTitle.textContent = 'BLOCK STACK';
-          els.overlaySub.textContent = 'Smooth 3D blocks, ghost guide, wall kicks & touch controls.';
-          els.overlayStats.classList.add('hidden');
-          els.overlayBtn.textContent = 'Play';
-          els.statusLed.classList.remove('led-on');
-        } else if (mode === 'paused') {
-          els.overlayBadge.textContent = 'Game Paused';
-          els.overlayTitle.textContent = 'PAUSED';
-          els.overlaySub.textContent = 'Take a breath, then drop back in.';
-          els.overlayStats.classList.add('hidden');
-          els.overlayBtn.textContent = 'Resume';
-          els.statusLed.classList.remove('led-on');
-        } else if (mode === 'gameover') {
-          els.overlayBadge.textContent = 'Stack Topped Out';
-          els.overlayTitle.textContent = 'GAME OVER';
-          els.overlaySub.textContent = score >= highScore && score > 0 ? 'New High Score!' : 'Solid run! Beat your best.';
-          els.ovScore.textContent = score.toLocaleString();
-          els.ovBest.textContent = highScore.toLocaleString();
-          els.ovLines.textContent = lines.toLocaleString();
-          els.ovLevel.textContent = level.toString();
-          els.overlayStats.classList.remove('hidden');
-          els.overlayBtn.textContent = 'Play Again';
-          els.statusLed.classList.remove('led-on');
+      function rotate() {
+        if (state !== 'playing' || !piece || piece.type === 'O' || clearingRows.length > 0) return;
+        const rot = rotateMatrix(piece.matrix);
+        for (const [kx, ky] of WALL_KICKS) {
+          if (!collides(rot, piece.x + kx, piece.y + ky)) {
+            piece.matrix = rot;
+            piece.x += kx;
+            piece.y += ky;
+            lockTimer = Math.max(0, lockTimer - 0.1);
+            playSfx('rotate');
+            return;
+          }
         }
       }
 
-      function hideOverlay() {
-        els.overlay.classList.add('hidden');
-        els.statusLed.classList.add('led-on');
+      function hardDrop() {
+        if (state !== 'playing' || !piece || clearingRows.length > 0) return;
+        const gy = getGhostY();
+        const dist = gy - piece.y;
+        piece.y = gy;
+        score += dist * 2;
+        shakeTimer = 0.08;
+        playSfx('drop');
+        updateHud();
+        lockPiece();
       }
 
-      function startGame() {
-        board = createEmptyBoard();
-        bag = [];
-        nextQueue = [];
-        holdPieceType = null;
-        canHold = true;
-        score = 0;
-        lines = 0;
-        level = 1;
-        clearingRows = [];
-        particles = [];
-        softDropping = false;
-        updateStatsUI();
-
-        state = 'playing';
-        updatePauseButtonsUI(false);
-        hideOverlay();
-        spawnPiece();
-        lastFrameTime = performance.now();
-      }
-
-      function updatePauseButtonsUI(isPaused) {
-        els.pauseIcon.textContent = isPaused ? '▶' : '⏸';
-        if (els.btnPauseIcon) els.btnPauseIcon.textContent = isPaused ? '▶' : '⏸';
-        if (els.btnPauseLabel) els.btnPauseLabel.textContent = isPaused ? 'RESUME' : 'PAUSE';
+      function hold() {
+        if (state !== 'playing' || !piece || !canHold || clearingRows.length > 0) return;
+        const cur = piece.type;
+        if (holdType) {
+          const swap = holdType;
+          holdType = cur;
+          spawnPiece(swap);
+        } else {
+          holdType = cur;
+          spawnPiece();
+        }
+        canHold = false;
+        playSfx('rotate');
+        renderPreviews();
       }
 
       function togglePause() {
         if (state === 'playing') {
           state = 'paused';
-          updatePauseButtonsUI(true);
-          showOverlay('paused');
+          statusLed.className = 'status-led is-paused';
+          overlayTitle.textContent = 'PAUSED';
+          overlaySub.textContent = 'Tap Resume to jump back in.';
+          playBtn.textContent = 'Resume';
+          pauseBtn.textContent = '▶ Resume';
+          overlay.classList.remove('hidden');
         } else if (state === 'paused') {
           state = 'playing';
-          updatePauseButtonsUI(false);
-          hideOverlay();
-          lastFrameTime = performance.now();
+          statusLed.className = 'status-led is-playing';
+          pauseBtn.textContent = '⏸ Pause';
+          overlay.classList.add('hidden');
+          lastTime = performance.now();
         }
       }
 
-      function triggerGameOver() {
-        state = 'gameover';
-        saveHighScore();
-        playSfx('gameover');
-        showOverlay('gameover');
+      function startGame() {
+        board = createBoard();
+        bag = [];
+        queue = [];
+        holdType = null;
+        canHold = true;
+        score = 0;
+        lines = 0;
+        level = 1;
+        dropAccum = 0;
+        lockTimer = 0;
+        clearingRows = [];
+        particles = [];
+        state = 'playing';
+        statusLed.className = 'status-led is-playing';
+        pauseBtn.textContent = '⏸ Pause';
+        overlay.classList.add('hidden');
+        updateHud();
+        spawnPiece();
+        lastTime = performance.now();
+      }
+
+      function updateHud() {
+        scoreEl.textContent = score.toLocaleString();
+        bestEl.textContent = best.toLocaleString();
+        levelEl.textContent = String(level);
+        linesEl.textContent = String(lines);
       }
 
       // ==========================================
-      // CANVAS SIZING & 3D BEVEL RENDERING
+      // RENDERING
       // ==========================================
       function resizeCanvas() {
-        const rect = els.boardWrapper.getBoundingClientRect();
-        const availW = rect.width - 8;
-        const availH = rect.height - 8;
-        cellSize = Math.max(12, Math.floor(Math.min(availW / COLS, availH / ROWS)));
+        const rect = boardWrapper.getBoundingClientRect();
+        const availW = Math.max(80, rect.width - 8);
+        const availH = Math.max(160, rect.height - 8);
+        cellSize = Math.max(10, Math.floor(Math.min(availW / COLS, availH / ROWS)));
 
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const w = cellSize * COLS;
         const h = cellSize * ROWS;
 
-        els.canvas.width = w * dpr;
-        els.canvas.height = h * dpr;
-        els.canvas.style.width = `${w}px`;
-        els.canvas.style.height = `${h}px`;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        canvas.style.width = `${w}px`;
+        canvas.style.height = `${h}px`;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         render();
@@ -987,7 +977,6 @@
       function drawBevelBlock(context, x, y, size, type, alpha = 1) {
         const pal = TETROMINOES[type];
         if (!pal) return;
-
         const pad = Math.max(1, size * 0.04);
         const bx = x + pad;
         const by = y + pad;
@@ -997,14 +986,16 @@
 
         context.save();
         context.globalAlpha = alpha;
-
-        // Rounded square path
         context.beginPath();
-        context.roundRect(bx, by, bs, bs, r);
+        if (context.roundRect) {
+          context.roundRect(bx, by, bs, bs, r);
+        } else {
+          context.rect(bx, by, bs, bs);
+        }
         context.fillStyle = pal.base;
         context.fill();
 
-        // Top highlight bevel
+        // Top highlight
         context.beginPath();
         context.moveTo(bx + r, by);
         context.lineTo(bx + bs - r, by);
@@ -1014,19 +1005,7 @@
         context.fillStyle = pal.light;
         context.fill();
 
-        // Left highlight bevel
-        context.beginPath();
-        context.moveTo(bx, by + r);
-        context.lineTo(bx + bevel, by + bevel);
-        context.lineTo(bx + bevel, by + bs - bevel);
-        context.lineTo(bx, by + bs - r);
-        context.closePath();
-        context.fillStyle = pal.light;
-        context.globalAlpha = alpha * 0.65;
-        context.fill();
-
-        // Bottom shadow bevel
-        context.globalAlpha = alpha;
+        // Bottom shadow
         context.beginPath();
         context.moveTo(bx + bevel, by + bs - bevel);
         context.lineTo(bx + bs - bevel, by + bs - bevel);
@@ -1036,33 +1015,13 @@
         context.fillStyle = pal.dark;
         context.fill();
 
-        // Right shadow bevel
-        context.beginPath();
-        context.moveTo(bx + bs - bevel, by + bevel);
-        context.lineTo(bx + bs, by + r);
-        context.lineTo(bx + bs, by + bs - r);
-        context.lineTo(bx + bs - bevel, by + bs - bevel);
-        context.closePath();
-        context.fillStyle = pal.dark;
-        context.globalAlpha = alpha * 0.8;
-        context.fill();
-
-        // Inner glossy face
-        context.globalAlpha = alpha * 0.25;
-        context.fillStyle = '#ffffff';
-        context.beginPath();
-        context.roundRect(bx + bevel + 1, by + bevel + 1, bs - bevel * 2 - 2, (bs - bevel * 2) * 0.45, r * 0.5);
-        context.fill();
-
         context.restore();
       }
 
-      function renderMiniPiece(context, canvas, type, centerY, maxCell = 13) {
+      function drawMini(context, canvasEl, type, centerY, cell) {
         const pal = TETROMINOES[type];
         if (!pal) return;
         const m = pal.matrix;
-
-        // Calculate tight bounding box
         let minR = m.length, maxR = -1, minC = m[0].length, maxC = -1;
         for (let r = 0; r < m.length; r++) {
           for (let c = 0; c < m[r].length; c++) {
@@ -1072,55 +1031,48 @@
             }
           }
         }
-        const pw = (maxC - minC + 1) * maxCell;
-        const ph = (maxR - minR + 1) * maxCell;
-        const startX = (canvas.width - pw) / 2;
-        const startY = centerY - ph / 2;
-
+        const pw = (maxC - minC + 1) * cell;
+        const ph = (maxR - minR + 1) * cell;
+        const sx = (canvasEl.width - pw) / 2;
+        const sy = centerY - ph / 2;
         for (let r = minR; r <= maxR; r++) {
           for (let c = minC; c <= maxC; c++) {
-            if (m[r][c]) {
-              drawBevelBlock(context, startX + (c - minC) * maxCell, startY + (r - minR) * maxCell, maxCell, type, 1);
-            }
+            if (m[r][c]) drawBevelBlock(context, sx + (c - minC) * cell, sy + (r - minR) * cell, cell, type, 1);
           }
         }
       }
 
       function renderPreviews() {
-        // Hold canvas
-        holdCtx.clearRect(0, 0, els.holdCanvas.width, els.holdCanvas.height);
-        if (holdPieceType) {
+        holdCtx.clearRect(0, 0, holdCanvas.width, holdCanvas.height);
+        if (holdType) {
           holdCtx.globalAlpha = canHold ? 1 : 0.45;
-          renderMiniPiece(holdCtx, els.holdCanvas, holdPieceType, els.holdCanvas.height / 2, 13);
+          drawMini(holdCtx, holdCanvas, holdType, holdCanvas.height / 2, 12);
           holdCtx.globalAlpha = 1;
         }
 
-        // Next queue canvas (3 upcoming)
-        nextCtx.clearRect(0, 0, els.nextCanvas.width, els.nextCanvas.height);
-        const slotH = els.nextCanvas.height / 3;
-        nextQueue.slice(0, 3).forEach((type, idx) => {
-          renderMiniPiece(nextCtx, els.nextCanvas, type, slotH * idx + slotH / 2, 11);
+        nextCtx.clearRect(0, 0, nextCanvas.width, nextCanvas.height);
+        const slotH = nextCanvas.height / 3;
+        queue.slice(0, 3).forEach((type, idx) => {
+          drawMini(nextCtx, nextCanvas, type, slotH * idx + slotH / 2, 10.5);
         });
       }
 
       function render() {
         const w = cellSize * COLS;
         const h = cellSize * ROWS;
-        const styles = getComputedStyle(els.html);
-        const boardBg = styles.getPropertyValue('--board-bg').trim() || '#08080a';
+        const styles = getComputedStyle(document.documentElement);
+        const wellBg = styles.getPropertyValue('--well-bg').trim() || '#0c0c0f';
         const gridLine = styles.getPropertyValue('--grid-line').trim() || 'rgba(255,255,255,0.05)';
 
         ctx.save();
         if (shakeTimer > 0) {
-          const mag = 3.5 * (shakeTimer / 0.08);
+          const mag = 3 * (shakeTimer / 0.08);
           ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
         }
 
-        // Background
-        ctx.fillStyle = boardBg;
+        ctx.fillStyle = wellBg;
         ctx.fillRect(0, 0, w, h);
 
-        // Subtle grid lines
         ctx.strokeStyle = gridLine;
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -1134,7 +1086,6 @@
         }
         ctx.stroke();
 
-        // Locked board blocks
         for (let r = 0; r < ROWS; r++) {
           const isClearing = clearingRows.includes(r);
           for (let c = 0; c < COLS; c++) {
@@ -1150,46 +1101,37 @@
           }
         }
 
-        // Ghost piece & active smooth-falling piece
-        if (currentPiece && clearingRows.length === 0) {
-          const { matrix, x, y, type } = currentPiece;
-          const gy = getGhostY();
-          const dropInterval = softDropping ? 0.045 : getDropInterval();
-          const subY = collides(matrix, x, y + 1) ? 0 : Math.min(1, dropAccumulator / dropInterval);
+        if (piece && state !== 'idle' && clearingRows.length === 0) {
+          const interval = Math.max(0.08, Math.pow(0.84, level - 1) * 0.82);
+          const grounded = collides(piece.matrix, piece.x, piece.y + 1);
+          const subY = grounded ? 0 : Math.min(1, dropAccum / interval);
 
-          // Ghost preview
-          for (let r = 0; r < matrix.length; r++) {
-            for (let c = 0; c < matrix[r].length; c++) {
-              if (!matrix[r][c]) continue;
-              const py = gy + r;
-              if (py >= 0) {
-                drawBevelBlock(ctx, (x + c) * cellSize, py * cellSize, cellSize, type, 0.22);
+          // Ghost piece
+          const gy = getGhostY();
+          for (let r = 0; r < piece.matrix.length; r++) {
+            for (let c = 0; c < piece.matrix[r].length; c++) {
+              if (piece.matrix[r][c] && gy + r >= 0) {
+                drawBevelBlock(ctx, (piece.x + c) * cellSize, (gy + r) * cellSize, cellSize, piece.type, 0.2);
               }
             }
           }
 
           // Smooth active falling piece
-          const drawX = visualX;
-          const drawY = y + subY;
-          for (let r = 0; r < matrix.length; r++) {
-            for (let c = 0; c < matrix[r].length; c++) {
-              if (!matrix[r][c]) continue;
-              if (drawY + r > -1) {
-                drawBevelBlock(ctx, (drawX + c) * cellSize, (drawY + r) * cellSize, cellSize, type, 1);
+          const drawY = piece.y + subY;
+          for (let r = 0; r < piece.matrix.length; r++) {
+            for (let c = 0; c < piece.matrix[r].length; c++) {
+              if (piece.matrix[r][c] && drawY + r > -1) {
+                drawBevelBlock(ctx, (visualX + c) * cellSize, (drawY + r) * cellSize, cellSize, piece.type, 1);
               }
             }
           }
         }
 
-        // Particles
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
+        for (const p of particles) {
           ctx.save();
           ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
           ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.roundRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size, 1.5);
-          ctx.fill();
+          ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
           ctx.restore();
         }
 
@@ -1197,92 +1139,105 @@
       }
 
       // ==========================================
-      // MAIN ANIMATION LOOP
+      // ANIMATION LOOP & INPUT
       // ==========================================
-      function gameLoop(now) {
-        const dt = Math.min(0.05, (now - lastFrameTime) / 1000 || 0);
-        lastFrameTime = now;
+      function loop(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000 || 0);
+        lastTime = now;
+
+        if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 260 * dt;
+          p.life -= dt;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
 
         if (state === 'playing') {
-          if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
-
-          // Update particles
-          for (let i = particles.length - 1; i >= 0; i--) {
-            const p = particles[i];
-            p.x += p.vx * dt;
-            p.y += p.vy * dt;
-            p.vy += 260 * dt;
-            p.life -= dt;
-            if (p.life <= 0) particles.splice(i, 1);
-          }
-
-          // Handle line clear flash
           if (clearingRows.length > 0) {
             clearFlashTimer -= dt;
-            if (clearFlashTimer <= 0) {
-              finalizeLineClear();
-            }
-          } else if (currentPiece) {
-            // Smooth visual X interpolation
-            visualX += (currentPiece.x - visualX) * Math.min(1, dt * 24);
+            if (clearFlashTimer <= 0) finalizeLineClear();
+          } else if (piece) {
+            visualX += (piece.x - visualX) * Math.min(1, dt * 24);
 
-            // Keyboard DAS/ARR
             if (keyHeld.left) {
               dasTimer.left -= dt;
-              if (dasTimer.left <= 0) {
-                moveHorizontal(-1);
-                dasTimer.left = ARR_RATE;
-              }
+              if (dasTimer.left <= 0) { move(-1); dasTimer.left = 0.045; }
             }
             if (keyHeld.right) {
               dasTimer.right -= dt;
-              if (dasTimer.right <= 0) {
-                moveHorizontal(1);
-                dasTimer.right = ARR_RATE;
-              }
+              if (dasTimer.right <= 0) { move(1); dasTimer.right = 0.045; }
             }
 
-            // Gravity & Lock Delay
-            const isGrounded = collides(currentPiece.matrix, currentPiece.x, currentPiece.y + 1);
-            if (isGrounded) {
-              dropAccumulator = 0;
+            const grounded = collides(piece.matrix, piece.x, piece.y + 1);
+            if (grounded) {
+              dropAccum = 0;
               lockTimer += dt;
-              if (lockTimer >= LOCK_DELAY) {
-                lockPiece();
-              }
+              if (lockTimer >= LOCK_DELAY) lockPiece();
             } else {
-              const interval = softDropping ? 0.045 : getDropInterval();
-              dropAccumulator += dt;
-              if (dropAccumulator >= interval) {
-                dropAccumulator -= interval;
-                currentPiece.y++;
-                if (softDropping) {
-                  score += 1;
-                  updateStatsUI();
-                }
+              const interval = Math.max(0.08, Math.pow(0.84, level - 1) * 0.82);
+              dropAccum += dt;
+              if (dropAccum >= interval) {
+                dropAccum -= interval;
+                piece.y++;
               }
             }
           }
         }
 
         render();
-        requestAnimationFrame(gameLoop);
+        requestAnimationFrame(loop);
       }
 
-      // ==========================================
-      // INPUT HANDLERS (KEYBOARD + TOUCH)
-      // ==========================================
-      document.addEventListener('keydown', (e) => {
-        if (['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp', 'Space'].includes(e.code)) {
+      function bindHold(btn, fn, repeat = false) {
+        let t = null;
+        let iv = null;
+        const down = (e) => {
           e.preventDefault();
-        }
+          btn.classList.add('is-pressed');
+          fn();
+          if (repeat) {
+            t = setTimeout(() => { iv = setInterval(fn, 65); }, 170);
+          }
+        };
+        const up = (e) => {
+          e.preventDefault();
+          btn.classList.remove('is-pressed');
+          clearTimeout(t);
+          clearInterval(iv);
+        };
+        btn.addEventListener('touchstart', down, { passive: false });
+        btn.addEventListener('touchend', up, { passive: false });
+        btn.addEventListener('touchcancel', up, { passive: false });
+        btn.addEventListener('mousedown', down);
+        btn.addEventListener('mouseup', up);
+        btn.addEventListener('mouseleave', up);
+      }
 
-        if (e.code === 'KeyP') {
+      bindHold(document.getElementById('btn-left'), () => move(-1), true);
+      bindHold(document.getElementById('btn-right'), () => move(1), true);
+      bindHold(document.getElementById('btn-rotate'), rotate);
+      bindHold(document.getElementById('btn-rotate-top'), rotate);
+      bindHold(document.getElementById('btn-drop'), hardDrop);
+      bindHold(document.getElementById('btn-hold'), hold);
+
+      pauseBtn.addEventListener('click', togglePause);
+      playBtn.addEventListener('click', () => (state === 'paused' ? togglePause() : startGame()));
+      themeBtn.addEventListener('click', () => {
+        applyTheme(document.documentElement.getAttribute('data-theme') === 'day' ? 'night' : 'day');
+      });
+      soundBtn.addEventListener('click', () => {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? '🔊' : '🔇';
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space'].includes(e.code)) e.preventDefault();
+        if (e.code === 'KeyP' || e.code === 'Escape') {
           if (state === 'playing' || state === 'paused') togglePause();
-          return;
-        }
-        if (e.code === 'KeyR' && state !== 'start') {
-          startGame();
           return;
         }
         if (state !== 'playing') {
@@ -1292,135 +1247,27 @@
           }
           return;
         }
-
         if (e.repeat) return;
-
-        switch (e.code) {
-          case 'ArrowLeft':
-          case 'KeyA':
-            keyHeld.left = true;
-            dasTimer.left = DAS_DELAY;
-            moveHorizontal(-1);
-            break;
-          case 'ArrowRight':
-          case 'KeyD':
-            keyHeld.right = true;
-            dasTimer.right = DAS_DELAY;
-            moveHorizontal(1);
-            break;
-          case 'ArrowDown':
-          case 'KeyS':
-            softDropping = true;
-            keyHeld.down = true;
-            break;
-          case 'ArrowUp':
-          case 'KeyW':
-          case 'KeyX':
-            rotatePiece(1);
-            break;
-          case 'KeyZ':
-            rotatePiece(-1);
-            break;
-          case 'Space':
-            hardDrop();
-            break;
-          case 'KeyC':
-          case 'ShiftLeft':
-          case 'ShiftRight':
-            holdPiece();
-            break;
-        }
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') { keyHeld.left = true; dasTimer.left = 0.14; move(-1); }
+        else if (e.code === 'ArrowRight' || e.code === 'KeyD') { keyHeld.right = true; dasTimer.right = 0.14; move(1); }
+        else if (e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'KeyX') rotate();
+        else if (e.code === 'Space') hardDrop();
+        else if (e.code === 'KeyC' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') hold();
       });
 
-      document.addEventListener('keyup', (e) => {
-        switch (e.code) {
-          case 'ArrowLeft':
-          case 'KeyA':
-            keyHeld.left = false;
-            break;
-          case 'ArrowRight':
-          case 'KeyD':
-            keyHeld.right = false;
-            break;
-          case 'ArrowDown':
-          case 'KeyS':
-            softDropping = false;
-            keyHeld.down = false;
-            break;
-        }
-      });
-
-      // Touch button helper with press-repeat for left/right
-      function bindHoldButton(btn, onDown, onUp = null, repeat = false) {
-        let repTimeout = null;
-        let repInterval = null;
-
-        const start = (e) => {
-          e.preventDefault();
-          btn.classList.add('is-pressed');
-          onDown();
-          if (repeat) {
-            repTimeout = setTimeout(() => {
-              repInterval = setInterval(onDown, 65);
-            }, 170);
-          }
-        };
-        const end = (e) => {
-          e.preventDefault();
-          btn.classList.remove('is-pressed');
-          clearTimeout(repTimeout);
-          clearInterval(repInterval);
-          if (onUp) onUp();
-        };
-
-        btn.addEventListener('touchstart', start, { passive: false });
-        btn.addEventListener('touchend', end, { passive: false });
-        btn.addEventListener('touchcancel', end, { passive: false });
-        btn.addEventListener('mousedown', start);
-        btn.addEventListener('mouseup', end);
-        btn.addEventListener('mouseleave', end);
-      }
-
-      bindHoldButton(els.ctrlLeft, () => moveHorizontal(-1), null, true);
-      bindHoldButton(els.ctrlRight, () => moveHorizontal(1), null, true);
-      bindHoldButton(els.ctrlRotate, () => rotatePiece(1));
-      bindHoldButton(els.ctrlSlam, () => hardDrop());
-      bindHoldButton(els.ctrlHold, () => holdPiece());
-
-      if (els.btnPause) {
-        els.btnPause.addEventListener('click', togglePause);
-      }
-
-      // Header & Overlay Buttons
-      els.themeToggleBtn.addEventListener('click', () => {
-        applyTheme(els.html.getAttribute('data-theme') === 'day' ? 'night' : 'day');
-      });
-
-      els.soundBtn.addEventListener('click', () => {
-        soundEnabled = !soundEnabled;
-        els.soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
-        try { localStorage.setItem(SOUND_KEY, soundEnabled ? 'on' : 'off'); } catch (_) {}
-      });
-
-      els.pauseBtn.addEventListener('click', togglePause);
-      els.restartBtn.addEventListener('click', startGame);
-
-      els.overlayBtn.addEventListener('click', () => {
-        if (state === 'paused') togglePause();
-        else startGame();
+      window.addEventListener('keyup', (e) => {
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') keyHeld.left = false;
+        if (e.code === 'ArrowRight' || e.code === 'KeyD') keyHeld.right = false;
       });
 
       window.addEventListener('resize', resizeCanvas);
 
-      // ==========================================
-      // BOOTSTRAP
-      // ==========================================
+      // Initialize
+      loadBest();
       initTheme();
-      loadPrefs();
       resizeCanvas();
-      showOverlay('start');
-      lastFrameTime = performance.now();
-      requestAnimationFrame(gameLoop);
+      lastTime = performance.now();
+      requestAnimationFrame(loop);
     })();
   </script>
 </body>
